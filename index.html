@@ -1708,6 +1708,8 @@ ${meaningful ? 'Meaningful trend' : 'Below the display threshold'}`;
                                 enabled: true,
                                 mode: 'xy',
                                 modifierKey: 'shift',
+                                // The plugin only checks modifierKey for mouse input.
+                                onPanStart: ({ event }) => event.pointerType === 'touch' || event.srcEvent.shiftKey === true,
                                 onPanComplete: handleZoomPanComplete
                             },
                             zoom: {
